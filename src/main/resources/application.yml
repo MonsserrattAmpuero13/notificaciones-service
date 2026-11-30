@@ -13,8 +13,25 @@ spring:
     azure:
       servicebus:
         connection-string: ${SERVICEBUS_CONNECTION_STRING}
+  # Correo SMTP (Brevo). Usuario y clave SOLO por variables de entorno, nunca en el repositorio.
+  mail:
+    host: ${MAIL_HOST:smtp-relay.brevo.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
 
 app:
+  email:
+    # Apagado por defecto: la notificacion solo se registra en el log (modo simulado)
+    enabled: ${EMAIL_ENABLED:false}
+    # Remitente verificado en Brevo
+    from: ${EMAIL_FROM:}
   servicebus:
     topic: pedidos-topic
     subscription: notificaciones-sub
